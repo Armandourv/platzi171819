@@ -1,0 +1,58 @@
+Random random = new Random(); 
+string opcion = "s";
+
+Console.WriteLine("¡Bienvenido al Gacha!");
+
+while (opcion.ToLower() == "s")
+{
+    Console.WriteLine("\n¿Cuántas cartas de tiradas deseas?");
+    int carta;
+
+    
+    while (!int.TryParse(Console.ReadLine(), out carta) || carta <= 0)
+    {
+        Console.WriteLine("ingresa un numero que no sea  0:");
+    }
+
+    
+    for (int i = 0; i < carta; i++)
+    {
+       
+        Console.WriteLine($"\nTirada {i + 1}:");
+        Console.WriteLine("presione enter para continuar");
+        Console.ReadLine(); 
+        
+
+        int tirada = random.Next(1, 101);
+        Console.WriteLine($"Número generado: {tirada}");
+
+        string rareza;
+        if (tirada <= 60)
+            rareza = "COMÚN";
+        else if (tirada <= 90)
+            rareza = "RARO";
+        else
+            rareza = "LEGENDARIO";
+
+        switch (rareza)
+        {
+            case "COMÚN":
+                Console.WriteLine("¡Has conseguido un personaje COMÚN!");
+                Console.WriteLine("Personaje obtenido: Granjero");
+                break;
+            case "RARO":
+                Console.WriteLine("¡Has conseguido un personaje RARO!");
+                Console.WriteLine("Personaje obtenido: Caballero de la muerte");
+                break;
+            case "LEGENDARIO":
+                Console.WriteLine("¡FELICIDADES! Has conseguido un personaje LEGENDARIO!");
+                Console.WriteLine("Personaje obtenido: Dios dragón oscuro");
+                break;
+        }
+    }
+
+    Console.WriteLine("\n¿Deseas jugar otra vez? (s/n)");
+    opcion = Console.ReadLine();
+}
+
+Console.WriteLine("Gracias por jugar a mi gacha");
